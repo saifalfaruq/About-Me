@@ -8,6 +8,7 @@ const certificates = [
     category: "Marketing & Business",
     title: "Key Retail Outlet MC — Indramayu",
     issuer: "Indosat Ooredoo • Dec 2020",
+    logo: "/assets/logo-indosat.png",
     desc: "Awarded to Konter Alfariz for strong wholesale and retail outlet sales performance.",
     link: "/assets/Indosat.pdf",
     inProgress: false,
@@ -16,6 +17,7 @@ const certificates = [
     category: "Marketing & Business",
     title: "Google Digital Marketing & E-commerce",
     issuer: "Google • In Progress",
+    logo: "/assets/logo-google.png",
     desc: "Currently completing hands-on training in SEO, SEM, email marketing, analytics, and e-commerce.",
     link: null,
     inProgress: true,
@@ -24,6 +26,7 @@ const certificates = [
     category: "Marketing & Business",
     title: "Adobe Marketing Specialist",
     issuer: "Adobe • In Progress",
+    logo: "/assets/logo-adobe.png",
     desc: "Currently studying marketing campaigns, content strategy, and customer experience workflows.",
     link: null,
     inProgress: true,
@@ -34,6 +37,7 @@ const certificates = [
     category: "Data & Analytics",
     title: "Google Business Intelligence",
     issuer: "Google • Aug 2026",
+    logo: "/assets/logo-google.png",
     desc: "Data modeling, pipelines, and stakeholder-ready dashboards to turn data into business decisions.",
     link: "https://coursera.org/verify/professional-cert/TAP90CN5HMIA",
     inProgress: false,
@@ -42,6 +46,7 @@ const certificates = [
     category: "Data & Analytics",
     title: "Google Advanced Data Analytics",
     issuer: "Google • Sep 2026",
+    logo: "/assets/logo-google.png",
     desc: "Statistical analysis, regression, predictive modeling, and translating complex datasets into insights.",
     link: "https://coursera.org/verify/professional-cert/B437H1XNWMQA",
     inProgress: false,
@@ -50,6 +55,7 @@ const certificates = [
     category: "Data & Analytics",
     title: "Preparing for Google Cloud: Cloud Data Engineer",
     issuer: "Google Cloud • Jul 2026",
+    logo: "/assets/logo-google-cloud.png",
     desc: "Building data lakes, warehouses, batch/streaming pipelines, and smart analytics on Google Cloud.",
     link: "https://coursera.org/verify/professional-cert/QXFX1KF0V1AL",
     inProgress: false,
@@ -60,6 +66,7 @@ const certificates = [
     category: "Technical IT & Project",
     title: "Google Project Management",
     issuer: "Google • Oct 2026",
+    logo: "/assets/logo-google.png",
     desc: "Initiating, planning, and executing traditional and agile projects across cross-functional teams.",
     link: "https://coursera.org/verify/professional-cert/DVM47REW7AW4",
     inProgress: false,
@@ -68,6 +75,7 @@ const certificates = [
     category: "Technical IT & Project",
     title: "Microsoft Visio Workflow Design & Automation",
     issuer: "Microsoft • Sep 2026",
+    logo: "/assets/logo-microsoft.png",
     desc: "BPMN-compliant process mapping, data-driven diagrams, and workflow automation with Power Automate & VBA.",
     link: "https://coursera.org/verify/professional-cert/2C2EBHMS7XIY",
     inProgress: false,
@@ -122,40 +130,55 @@ export default function Certificates() {
           {filteredCertificates.map((cert) => (
             <div
               key={cert.title}
-              className="border border-slate-200 rounded-xl p-6 hover:border-blue-300 transition flex flex-col justify-between"
+              className="border border-slate-200 rounded-xl overflow-hidden hover:border-blue-300 transition flex flex-col justify-between bg-white"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <p className="text-xs font-semibold text-slate-500">
-                    {cert.issuer}
-                  </p>
-                  {cert.inProgress && (
-                    <span className="inline-block bg-amber-50 text-amber-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                      In Progress
-                    </span>
-                  )}
+                {/* Area Logo Penerbit */}
+                <div className="h-28 bg-slate-50 border-b border-slate-100 flex items-center justify-center p-6">
+                  <img
+                    src={cert.logo}
+                    alt={cert.issuer}
+                    className="max-h-14 max-w-full object-contain"
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  {cert.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  {cert.desc}
-                </p>
+
+                {/* Konten Kartu */}
+                <div className="p-6 pb-2">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <p className="text-xs font-semibold text-slate-500">
+                      {cert.issuer}
+                    </p>
+                    {cert.inProgress && (
+                      <span className="inline-block bg-amber-50 text-amber-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0">
+                        In Progress
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">
+                    {cert.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    {cert.desc}
+                  </p>
+                </div>
               </div>
-              {cert.link ? (
-                <a
-                  href={cert.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-blue-600 hover:text-blue-700"
-                >
-                  Verify Credential &rarr;
-                </a>
-              ) : (
-                <span className="text-sm font-medium text-slate-400">
-                  Expected soon
-                </span>
-              )}
+
+              <div className="px-6 pb-6">
+                {cert.link ? (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                  >
+                    Verify Credential &rarr;
+                  </a>
+                ) : (
+                  <span className="text-sm font-medium text-slate-400">
+                    Expected soon
+                  </span>
+                )}
+              </div>
             </div>
           ))}
         </div>
